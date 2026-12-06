@@ -123,7 +123,7 @@ nav a.active {
 
 /* Main Content */
 #main {
-  min-height: 62vh;
+  padding-bottom: 10px;
 }
 
 .post {
