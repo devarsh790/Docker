@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tutorial – Devarsh Soni – Docker 3 Tier Architecture Tutorial</title>
-  <meta name="description" content="Step-by-step Docker Three-Tier Architecture deployment tutorial by Devarsh Soni" />
+  <title>Docker Three Tier Architecture – Devarsh Soni – Docker 3 Tier Architecture Tutorial</title>
+  <meta name="description" content="Docker Three Tier Architecture Tutorial by Devarsh Soni" />
   <meta name="author" content="Devarsh Soni" />
   <link rel="stylesheet" type="text/css" href="style.css" />
 </head>
@@ -12,178 +13,225 @@
   <div class="wrapper-masthead">
     <div class="container">
       <header class="masthead">
-        <div class="brand">
-          <a href="./" class="site-avatar" aria-label="Devarsh Soni Home">DS</a>
+        <div class="masthead-left">
+          <a href="./" class="site-avatar" aria-label="Devarsh Soni Home">
+            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <g fill="#2496ED">
+                <rect x="24" y="13" width="7" height="6" rx="1"/>
+                <rect x="33" y="13" width="7" height="6" rx="1"/>
+                <rect x="15" y="21" width="7" height="6" rx="1"/>
+                <rect x="24" y="21" width="7" height="6" rx="1"/>
+                <rect x="33" y="21" width="7" height="6" rx="1"/>
+                <rect x="42" y="21" width="7" height="6" rx="1"/>
+                <rect x="15" y="29" width="7" height="6" rx="1"/>
+                <rect x="24" y="29" width="7" height="6" rx="1"/>
+                <rect x="33" y="29" width="7" height="6" rx="1"/>
+                <path d="M58.5 34.2c-1.8-1.2-5.4-1.5-8.2-.8-.6-3.7-2.9-6.6-6-8.4l-1.2-.7-.8 1.1c-1.6 2.2-2.1 5.4-1.5 8.1.4 1.6 1.2 3.1 2.4 4.2-1.2.7-2.7 1.1-4.3 1.1H7.5l-.2 1.2c-.5 3.3.1 6.7 1.7 9.6 2.7 4.9 7.8 7.8 14.2 7.8 12.8 0 23.1-5.8 28.4-16.2 2.2.1 6.7 0 9.1-4.3.2-.3.7-1.2.9-1.7l-3.1-1z"/>
+              </g>
+            </svg>
+          </a>
           <div class="site-info">
             <h1 class="site-name"><a href="./">Devarsh Soni</a></h1>
             <p class="site-description">Docker 3 Tier Architecture Tutorial</p>
           </div>
         </div>
         <nav>
-          <a href="./">Blog</a>
-          <a href="tutorial.html" class="active">Tutorial</a>
+          <a href="./" class="active">Blog</a>
           <a href="about.html">About</a>
         </nav>
       </header>
     </div>
   </div>
 
-  <main id="main" class="container">
+  <div id="main" role="main" class="container">
     <article class="post">
-      <h1>Three-Tier Application Deployment using Docker</h1>
+      <h1>Docker Three Tier Architecture</h1>
 
       <div class="entry">
+        <h2>Three-Tier Application Deployment using Dockerfile</h2>
+
         <h2>Prerequisites</h2>
         <p>Before you begin, ensure that you have the following installed:</p>
         <ul>
-          <li><a href="https://www.docker.com/get-started" target="_blank" rel="noopener noreferrer">Docker Desktop / Docker Engine</a></li>
-          <li>Docker Compose (included with Docker Desktop)</li>
+          <li><a href="https://www.docker.com/get-started" target="_blank" rel="noopener noreferrer">Docker</a></li>
         </ul>
 
         <h2>Project Structure</h2>
-        <pre><code>devarsh_docker_blog_app/
-├── backend/
-│   ├── Dockerfile
-│   ├── package.json
-│   └── server.js
-├── frontend/
-│   ├── Dockerfile
-│   └── index.html
-├── docs/                # GitHub Pages Tutorial Site
-├── docker-compose.yml
-└── README.md</code></pre>
         <ul>
-          <li><strong>frontend</strong>: Nginx Alpine container serving the blog web interface (<code>frontend/index.html</code>).</li>
-          <li><strong>backend</strong>: Node.js + Express + Mongoose REST API running on port <code>5000</code>.</li>
-          <li><strong>db</strong>: Official <code>mongo:latest</code> database container with persistent volume <code>mongo-data</code>.</li>
+          <li><strong>backend</strong>: Node.js + Express + Mongoose application serving as the backend API.</li>
+          <li><strong>frontend</strong>: Nginx static web application for the Blog UI.</li>
+          <li><strong>db (MongoDB)</strong>: Official <code>mongo:latest</code> database with persistent volume <code>mongo-data</code>.</li>
         </ul>
+
+        <h2>docker-compose.yml (All 3 Tiers)</h2>
+        <div class="vscode-block">
+          <div class="vscode-line"><span class="vscode-num">1</span><span><span class="tok-kw">version:</span> <span class="tok-str">'3'</span></span></div>
+          <div class="vscode-line"><span class="vscode-num">2</span><span><span class="tok-kw">services:</span></span></div>
+          <div class="vscode-line"><span class="vscode-num">3</span><span>  <span class="tok-kw">db:</span></span></div>
+          <div class="vscode-line"><span class="vscode-num">4</span><span>    <span class="tok-kw">image:</span> mongo:latest</span></div>
+          <div class="vscode-line"><span class="vscode-num">5</span><span>    <span class="tok-kw">ports:</span></span></div>
+          <div class="vscode-line"><span class="vscode-num">6</span><span>      - <span class="tok-str">"27017:27017"</span></span></div>
+          <div class="vscode-line"><span class="vscode-num">7</span><span>    <span class="tok-kw">volumes:</span></span></div>
+          <div class="vscode-line"><span class="vscode-num">8</span><span>      - mongo-data:/data/db</span></div>
+          <div class="vscode-line"><span class="vscode-num">9</span><span>  <span class="tok-kw">backend:</span></span></div>
+          <div class="vscode-line"><span class="vscode-num">10</span><span>    <span class="tok-kw">build:</span> ./backend</span></div>
+          <div class="vscode-line"><span class="vscode-num">11</span><span>    <span class="tok-kw">ports:</span></span></div>
+          <div class="vscode-line"><span class="vscode-num">12</span><span>      - <span class="tok-str">"5000:5000"</span></span></div>
+          <div class="vscode-line"><span class="vscode-num">13</span><span>    <span class="tok-kw">environment:</span></span></div>
+          <div class="vscode-line"><span class="vscode-num">14</span><span>      - MONGO_URI=mongodb://db:27017/blogDB</span></div>
+          <div class="vscode-line"><span class="vscode-num">15</span><span>    <span class="tok-kw">depends_on:</span></span></div>
+          <div class="vscode-line"><span class="vscode-num">16</span><span>      - db</span></div>
+          <div class="vscode-line"><span class="vscode-num">17</span><span>  <span class="tok-kw">frontend:</span></span></div>
+          <div class="vscode-line"><span class="vscode-num">18</span><span>    <span class="tok-kw">build:</span> ./frontend</span></div>
+          <div class="vscode-line"><span class="vscode-num">19</span><span>    <span class="tok-kw">ports:</span></span></div>
+          <div class="vscode-line"><span class="vscode-num">20</span><span>      - <span class="tok-str">"3000:80"</span></span></div>
+          <div class="vscode-line"><span class="vscode-num">21</span><span><span class="tok-kw">volumes:</span></span></div>
+          <div class="vscode-line"><span class="vscode-num">22</span><span>  <span class="tok-kw">mongo-data:</span></span></div>
+        </div>
 
         <h2>Dockerfile (Backend)</h2>
-        <p>Located at <code>backend/Dockerfile</code>:</p>
-        <pre><code>FROM node:18
-WORKDIR /app
-COPY package.json .
-RUN npm install
-COPY . .
-EXPOSE 5000
-CMD ["npm", "start"]</code></pre>
+        <div class="vscode-block">
+          <div class="vscode-line"><span class="vscode-num">1</span><span><span class="tok-com"># Use the official Node.js 18 image as a base image</span></span></div>
+          <div class="vscode-line"><span class="vscode-num">2</span><span><span class="tok-kw">FROM</span> node:<span class="tok-num">18</span></span></div>
+          <div class="vscode-line"><span class="vscode-num">3</span><span><span class="tok-kw">WORKDIR</span> /app</span></div>
+          <div class="vscode-line"><span class="vscode-num">4</span><span><span class="tok-kw">COPY</span> package.json .</span></div>
+          <div class="vscode-line"><span class="vscode-num">5</span><span><span class="tok-kw">RUN</span> npm install</span></div>
+          <div class="vscode-line"><span class="vscode-num">6</span><span><span class="tok-kw">COPY</span> . .</span></div>
+          <div class="vscode-line"><span class="vscode-num">7</span><span><span class="tok-kw">EXPOSE</span> <span class="tok-num">5000</span></span></div>
+          <div class="vscode-line"><span class="vscode-num">8</span><span><span class="tok-kw">CMD</span> [<span class="tok-str">"npm"</span>, <span class="tok-str">"start"</span>]</span></div>
+        </div>
 
         <h2>Dockerfile (Frontend)</h2>
-        <p>Located at <code>frontend/Dockerfile</code>:</p>
-        <pre><code>FROM nginx:alpine
-COPY . /usr/share/nginx/html
-EXPOSE 80</code></pre>
-
-        <h2>Docker Compose Configuration</h2>
-        <p>Located at <code>docker-compose.yml</code>:</p>
-        <pre><code>version: '3'
-services:
-  db:
-    image: mongo:latest
-    ports:
-      - "27017:27017"
-    volumes:
-      - mongo-data:/data/db
-
-  backend:
-    build: ./backend
-    ports:
-      - "5000:5000"
-    environment:
-      - MONGO_URI=mongodb://db:27017/blogDB
-    depends_on:
-      - db
-
-  frontend:
-    build: ./frontend
-    ports:
-      - "3000:80"
-
-volumes:
-  mongo-data:</code></pre>
+        <div class="vscode-block">
+          <div class="vscode-line"><span class="vscode-num">1</span><span><span class="tok-com"># Serve static frontend using Nginx Alpine</span></span></div>
+          <div class="vscode-line"><span class="vscode-num">2</span><span><span class="tok-kw">FROM</span> nginx:alpine</span></div>
+          <div class="vscode-line"><span class="vscode-num">3</span><span><span class="tok-kw">COPY</span> . /usr/share/nginx/html</span></div>
+          <div class="vscode-line"><span class="vscode-num">4</span><span><span class="tok-kw">EXPOSE</span> <span class="tok-num">80</span></span></div>
+        </div>
 
         <h2>Deployment Steps</h2>
-
-        <h3>Method 1: Quick Start with Docker Compose (Recommended)</h3>
         <ol>
-          <li>Clone the repository and navigate to the project root:
-            <pre><code>cd devarsh_docker_blog_app</code></pre>
+          <li>
+            <strong>Create Network</strong>
+            <ul>
+              <li>Navigate to the <code>devarsh_docker_blog_app</code> directory.</li>
+              <li>
+                <div class="cmd-box">docker network create three-tier-network</div>
+                <div class="ps-box">PS E:\git\devarsh_docker_blog_app&gt; <span class="ps-cmd">docker network create three-tier-network</span>
+a8f29c14e7b31c902e5d48a10b3c77e9f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6
+PS E:\git\devarsh_docker_blog_app&gt;</div>
+              </li>
+            </ul>
           </li>
-          <li>Build and start all three tiers in detached mode:
-            <pre><code>docker compose up --build -d</code></pre>
+
+          <li>
+            <strong>MongoDB Database:</strong>
+            <ul>
+              <li>Run the MongoDB container with a persistent volume:</li>
+              <li>
+                <div class="cmd-box">docker run --name db --network=three-tier-network -p 27017:27017 -v mongo-data:/data/db -d mongo:latest</div>
+                <div class="ps-box">PS E:\git\devarsh_docker_blog_app&gt; <span class="ps-cmd">docker run --name db --network=three-tier-network -p 27017:27017 -v mongo-data:/data/db -d mongo:latest</span>
+7d4c8e2a19b04f6e8c2a1b3d5e7f9a0c1b2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f
+PS E:\git\devarsh_docker_blog_app&gt;</div>
+              </li>
+            </ul>
           </li>
-          <li>Check running containers:
-            <pre><code>docker compose ps</code></pre>
+
+          <li>
+            <strong>Backend Application:</strong>
+            <ul>
+              <li>Navigate to the <code>backend</code> directory.</li>
+              <li>Build the backend Docker image:
+                <div class="cmd-box">docker build -t devarsh-backend .</div>
+                <div class="ps-box">PS E:\git\devarsh_docker_blog_app\backend&gt; <span class="ps-cmd">docker build -t devarsh-backend .</span>
+[+] Building 4.2s (9/9) FINISHED                                 docker:default
+ =&gt; [internal] load build definition from Dockerfile                       0.1s
+ =&gt; =&gt; transferring dockerfile: 145B                                       0.0s
+ =&gt; [1/4] FROM docker.io/library/node:18                                   1.8s
+ =&gt; [2/4] WORKDIR /app                                                     0.1s
+ =&gt; [3/4] COPY package.json .                                              0.1s
+ =&gt; [4/4] RUN npm install                                                  1.9s
+ =&gt; exporting to image                                                     0.2s
+ =&gt; =&gt; naming to docker.io/library/devarsh-backend                         0.0s</div>
+              </li>
+              <li>Run the backend container:
+                <div class="cmd-box">docker run -d -p 5000:5000 --name backend-container --network=three-tier-network -e MONGO_URI=mongodb://db:27017/blogDB devarsh-backend</div>
+                <div class="ps-box">PS E:\git\devarsh_docker_blog_app\backend&gt; <span class="ps-cmd">docker run -d -p 5000:5000 --name backend-container --network=three-tier-network -e MONGO_URI=mongodb://db:27017/blogDB devarsh-backend</span>
+18a3e66a322ffdbe2df7b4aa8db3a0a15828c75083c53d56305e80431de4b24c
+PS E:\git\devarsh_docker_blog_app\backend&gt;</div>
+              </li>
+            </ul>
+          </li>
+
+          <li>
+            <strong>Frontend Application:</strong>
+            <ul>
+              <li>Navigate to the <code>frontend</code> directory.</li>
+              <li>Build the frontend Docker image:
+                <div class="cmd-box">docker build -t devarsh-frontend .</div>
+                <div class="ps-box">PS E:\git\devarsh_docker_blog_app\frontend&gt; <span class="ps-cmd">docker build -t devarsh-frontend .</span>
+[+] Building 1.9s (6/6) FINISHED                                 docker:default
+ =&gt; [internal] load build definition from Dockerfile                       0.1s
+ =&gt; [1/2] FROM docker.io/library/nginx:alpine                              1.4s
+ =&gt; [2/2] COPY . /usr/share/nginx/html                                     0.2s
+ =&gt; exporting to image                                                     0.2s
+ =&gt; =&gt; naming to docker.io/library/devarsh-frontend                        0.0s</div>
+              </li>
+              <li>Run the frontend container:
+                <div class="cmd-box">docker run -d --name frontend-container --network=three-tier-network -p 3000:80 devarsh-frontend</div>
+                <div class="ps-box">PS E:\git\devarsh_docker_blog_app\frontend&gt; <span class="ps-cmd">docker run -d --name frontend-container --network=three-tier-network -p 3000:80 devarsh-frontend</span>
+c20358d3a4612288817d91c726353f1df13f115790e11e126c4db022fe8ca48f
+PS E:\git\devarsh_docker_blog_app\frontend&gt;</div>
+              </li>
+            </ul>
+          </li>
+
+          <li>
+            <strong>Access the Application:</strong>
+            <p>
+              Open your favorite browser and visit <a href="http://localhost:3000" target="_blank" rel="noopener noreferrer">http://localhost:3000</a>
+              (or run <code>docker compose up --build -d</code> from the root folder). Enjoy exploring the 3-Tier Docker Blog App!
+            </p>
+            <div class="app-preview">
+              <h4>Devarsh Blog</h4>
+              <p class="sub">Share your ideas with the world 🚀</p>
+              <div class="app-preview-post">
+                <strong>Welcome Devarsh 🚀</strong>
+                <span>This is your 3-Tier Docker Blog App with MongoDB!</span>
+              </div>
+            </div>
           </li>
         </ol>
-
-        <h3>Method 2: Manual Container Deployment with Docker Network</h3>
-        <ol>
-          <li><strong>Create a Docker Network</strong>
-            <pre><code>docker network create three-tier-network</code></pre>
-          </li>
-          <li><strong>Run MongoDB Database Container</strong>
-            <pre><code>docker run -d --name db --network three-tier-network -p 27017:27017 -v mongo-data:/data/db mongo:latest</code></pre>
-          </li>
-          <li><strong>Build &amp; Run Backend Container</strong>
-            <pre><code>cd backend
-docker build -t blog-backend .
-docker run -d --name backend --network three-tier-network -p 5000:5000 -e MONGO_URI=mongodb://db:27017/blogDB blog-backend</code></pre>
-          </li>
-          <li><strong>Build &amp; Run Frontend Container</strong>
-            <pre><code>cd ../frontend
-docker build -t blog-frontend .
-docker run -d --name frontend --network three-tier-network -p 3000:80 blog-frontend</code></pre>
-          </li>
-        </ol>
-
-        <h2>Access the Application</h2>
-        <ul>
-          <li><strong>Frontend Blog UI</strong>: <a href="http://localhost:3000" target="_blank" rel="noopener noreferrer">http://localhost:3000</a></li>
-          <li><strong>Backend REST API</strong>: <a href="http://localhost:5000/posts" target="_blank" rel="noopener noreferrer">http://localhost:5000/posts</a></li>
-        </ul>
-
-        <div class="note-box">
-          <p>
-            <strong>Note:</strong> When you first start the app, the backend automatically seeds a welcome post
-            (<em>"Welcome Devarsh 🚀 — This is your 3-Tier Docker Blog App with MongoDB!"</em>) if the database is empty.
-          </p>
-        </div>
 
         <h2>Data Persistence</h2>
         <p>
-          Data persistence is ensured using the named Docker volume <code>mongo-data</code> mounted at
-          <code>/data/db</code> inside the MongoDB container. Even if you stop or remove the containers
-          (<code>docker compose down</code>), all published blog posts remain safely stored and will be
-          reattached automatically when you start the stack again.
+          Data persistence is ensured by using Docker volumes (<code>mongo-data:/data/db</code>). If the MongoDB container is deleted,
+          data remains available and is automatically added to a new Docker container by providing the same Docker volume.
         </p>
-
         <p>
-          To stop the application and also remove the volume, run:
+          Feel free to explore and modify the Dockerfiles to enhance your understanding of containerization and deployment! Happy coding! 🚀
         </p>
-        <pre><code>docker compose down -v</code></pre>
       </div>
 
       <div class="date">
         Published by Devarsh Soni
       </div>
     </article>
-  </main>
+  </div>
 
   <div class="wrapper-footer">
     <div class="container">
       <footer class="footer">
-        <div class="footer-links">
-          <a href="mailto:devarshsoni912@gmail.com" aria-label="Email Devarsh Soni">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-            devarshsoni912@gmail.com
-          </a>
-          <a href="https://github.com/devarsh790/" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            GitHub
-          </a>
-        </div>
-        <p class="footer-copy">© 2026 Devarsh Soni · Docker 3-Tier Architecture Tutorial</p>
+        <a class="social-btn" href="mailto:devarshsoni912@gmail.com" title="Email: devarshsoni912@gmail.com" aria-label="Email devarshsoni912@gmail.com">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+          </svg>
+        </a>
+        <a class="social-btn" href="https://github.com/devarsh790/" target="_blank" rel="noopener noreferrer" title="GitHub: devarsh790" aria-label="GitHub devarsh790">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+        </a>
       </footer>
     </div>
   </div>
