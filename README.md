@@ -34,4 +34,4 @@ docker compose down
 
 ## Author
 
-- **Devarsh Soni** — [devarshsonibrn@gmail.com](mailto:devarshsonibrn@gmail.com)
+- **Devarsh Soni** — [devarshsoni912@gmail.com](mailto:devarshsoni912@gmail.com)
