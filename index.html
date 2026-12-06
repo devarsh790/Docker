@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Hello World – Devarsh Soni – Docker 3 Tier Architecture Tutorial</title>
+
+    <meta charset="utf-8" />
+    <meta content='text/html; charset=utf-8' http-equiv='Content-Type'>
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0, maximum-scale=1.0'>
+
+    <meta name="description" content="Docker Three Tier Architecture" />
+    <meta property="og:description" content="Docker Three Tier Architecture" />
+    <meta name="author" content="Devarsh Soni" />
+
+    <meta property="og:title" content="Hello World" />
+    <meta property="twitter:title" content="Hello World" />
+
+    <!--[if lt IE 9]>
+      <script src="http://html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+
+    <link rel="stylesheet" type="text/css" href="./style.css" />
+
+    <!-- Created with Jekyll Now - http://github.com/barryclark/jekyll-now -->
+  </head>
+
+  <body>
+    <div class="wrapper-masthead">
+      <div class="container">
+        <header class="masthead clearfix">
+          <a href="./" class="site-avatar"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOAAAADgCAMAAAAt85rTAAAAz1BMVEX///8klu0oUZ4kluwljOImabkkkecoTpwklu4oVKEoUJ0kl+0nYrIkmfEkkOaaq86BmsgnXascTp8mcMEkiN7y9flohbslg9cmdccnXq3Q2OknZbQmeMooV6Ulf9IcTZ87Y6rc4+8AkOzt8fiQpMy7x9/X3+3DzuMARZxOcLGxwdwgVKZ8lMTw8vhxjMAAPZimt9eezfZGa69hf7lXd7RDoe9lsfFyufPe7fyVxvS42PcALpQ/p+9ztvKXzfWPrNHM5fq63PgAIZGfvuKLncXpQowZAAANF0lEQVR4nO2cC3vaOhKGkXyVjAELE3PxBQKEW0oJJO05PWe3Pbv9/79pR7YBG2xDWjBJVm/6EJgYqs8ja2YkmUpFIBAIBAKBQCAQCAQCgUAgEAgEAoFAIBAIBAKBQCAQCAQCgUAgEAgEAoFAIBAI3jmtQ27doMsynC/vDqh3b92oSzIKmMaYpmkMa/wRXgX9wa1bdTkGz5TQEI1uIcHq1s26HN0+tWomQrqOYsw2Dhq3btbl6PaxYnJd0k6hTdmHEkhBYM2RkO7ICMk20j+eQMNwLRDnuchs9mof0YNmm9hI0prI7Fmy8dEEajuBbcPsdeQP6EHDiAWGHvyAAnce1D+qB83/Fw9+VIGG2cQ2UuNR9CMKRE6zhiTFR4bbrH3AQA+pmokkxDM20/xoqdpDH/eiVFvnP/Db9Om7SbbH9ZM0LOIp7RQWeSceHC6txWJB4OcAQrg5tBMOJnhL+Iy8Ew8+B/gQruakibwXgeCeajNFB9T00iYLTMqh6Z10UUYseVfFImQYuuPhTmgywn8cMFXV+ID4QP/0KDoelqLgBAvcgzIdxn3JDCMAlLMWhnpvFw90E5lgCsOEjl4RJsbWbFyOhkIY7qlIbtd01fVNiOWSHgrU5aaMwATea6soEgiB3kBNB0KEq54W+DBjEElu70TGO59DHVTrdCDd1ECNBwINR/NRzVNU5BJZDwWmUrWTBe+nJYNxKehPyhKSR+hBhzhI7lQTAnVHc3TV4gI9OeqiPNnW0bnl0jwgxLUwWz+UpSQH7kH9WKDJBdZigfpOIAKB5lkC+1hrmrKC8XpelpRsFluBtZ1AKxRIHZN7UE958GyB3Sm24IpFoDC47Rx/gQdNNdODZ3XRBiO+wRPXJmHPN53jzxBoFQsMPWjYuEjgw1rr1MJ4qfZocHfLsTTqojjZReNBxs8SCKOoeUbBW1/gZpQQ6HYHe7e8DMNR1O7YqKZAqHOtWCCyLdDca+qGz4NiKNCFnilZfOJXOTHxO9xofJI4zJBM2WOzG3bSMA4inoep4cMuk0ma7DDQS+ErKTIXdtGHNe2Zu3UaBS9uuBDFcEcKy9hde8CD1ZqOUibQbO5NvOYt9ODEg0tV2r5dxrh/u2gI1YQLiSgQPkhIbRLi+ZGJv0aRybLDA1BogB+laPlsHsAQtT8/TRqMylHTms+O61pC4xqWxGUfPFC8K3L5A43thEQPUdVLvIPPuttGvHqg1fYVCqR8eF2OwPGCZZSy5MiQaTt+Hz34rKAfKWyNmJbQx909LWXTQmsECWI1ScfjDU2buMu8AxNgpUxVrvjoqCCKB60Go0mByKXTUtKZ1iPTHDVFDTqanTb5HracQxPp1NImlxIrbVHbOKhvBeKUQJ8E9VZ3vKrXR/XVuHs1b8J/rElRUa5HxatuWrgqRcNjuAAPJh4H1biyjUy7gjeqiHU4EsolbooiHYrKYlvbC6SJWQII9h5h0+k0CIEn69XwKiIjgaoPMdh2kK76KjLDyYiaX0OqAyYZhs8o0HMTciA3kx01CvRIhuNR9GZVjwTKvh59HrwZYv9W4CjQ1KQHbSsapDyAX8wssJbjKwT/SKBMIJ1UPMhfiBwJjKqJatXUEwUvryY6imQkqwk5WgBVwmSbC3ThWrP55/UsdS+wsgo0OSlQ9qiltH3fAXy/3YHhiS1ml6+FW48BjG4yacYCsR120axqQt+WS0Y6F5X25VIoEE5YJNBLChwzyGQTXVT1nZq6C/yoZrsdDbP+xVPUrQcjgfpOYE5FvxOYXQ9GAjM9GK9l7BUaycQIRgHTrCmEWpfupVxglgdfJ9A4LXDwzKxEpE9q29l8HNxdWF8YJlDiGizsopqDjudkkkvYBQJbPzFpZ6hKoFZxcPEE9VggyvNgquA1j69Bo1Ag76OdWpE+06dsc2l9oUApr4vmzMmgo0HGiAvegkGmUmkExS6E9NS7fHITDTI2bm4bJG8F4kMPoqyKHvNrMKrokx7EGQKHAcbJgfTAf1BgXqPAiAYZ1bWR7vj8iRoLDAO970CV58YFr1FzZR35EPttfzuzbbsQveHNpuOrsQdlVzJUV44+Lymw0sfYyr8AYQi9u1qg57natnLVeaAPA1Q4kuuGsavoeUJnGNEGyjhVCw8z4qNoZIKsDV5yk7kX+FDfeJCwqFniuP+qhM0uPhHVarU+8WQ7qmxRXL2qPNlG29I2NEFmbdkoLm+jv/BkW92beM3Lk20k7Y8CUxsEtj4NH0bWNGCYVOWs8MBPlwbevbD/hvP6CJhh7CkpOpAhWmkTr6DSpp4HR1WPjsKd9FFgeV4+9xdQk1Gq+Jn+00256WH2fOEBpnvHwkQ+c6U2LFx57cp/0bi6jWpZGv6iqaqYhsdtj6KRgdLIxFj43FJcNWOE0U1TdnsUB5fWV+9TrRwo8apNX04mnqEuDtQr7R6UFUEwv3CtNPyMiWLLZVBDoZT0mNLuKc2mUvX4CWC4/3jx4aUOQTcaJH+Nk29E22O4HgkdoHbCXfpQBTJvvbzG7RZ3rLOrzo7++6tjOlDO8+t/valPHq6ySrFh1Vo4mZnDBUTnfQSfDWlTb9SddAfDT9cQFwuEXGPfiJzwlGv/PZxrBPVDgZD9X6n5p2kmE7jrcMf4Vhg9U+G1ZRtQNvSvPem75AK396yUPco4JexKbDDILfN8le3Y9CHx7185N2YVL66+sjRinoOu3xsz9Tkau7v6sgQEeqe0vpn+b1Rw4PXXr+dT7PPVyyyJe7eeOAFS1ktJyrAlLKZP6OP115W6IPC3HSilmn7upym0jL1cgylt79qXWhTJF/MKcz66Y2mbMhYGp7S5a1yZYULt4WkpO0jCrSJSvLoenlqU/JVAyniW9TLnPKWtuk+xV8rK7jP2VPTqayhjADlHZILLT73ksGRENk615uLwyetGOd8nsAqob0rHo/gppPRzKcNcgN3B/ZI2GkKc6JmFzUpNoWxr89QfXz04qQoOSoiBIcMZ1lRdSowqcXMzEnDdePny9cuLoaP8IUeKInzxNe0Ttiltl+Eq0JzzzrtuPPFWDZ/us5t9TM5BDiHlbB0JmXi0aSbu8s/n/iuo4/s8vtyfd0ZyBJodzGal6asMZrQapaL68dxM6rXRqszXa3DiHy+7ObJfyA1Ml7IyN+C1HpknG8ezekfNv/+z0vWYNWm1Kk/nujALh2Cr1K3adUz840h47Jr7b5XVlJDZZlz59uv1o2Fb1KuX+pU6kz5Wzql4758qY4YJ/gsE/oYHC/daXoXhWvOKxtGtL/W/K63lNPh896nyr/vjP5+H6RI8LXsf+iSgynY9Sypo8f2/4djvcPn8ef96ZbG+plZaCpOgj71aKs7ntP3lR3j4jxx9Zyh2PGzd4LazekDdnHQtJVd/+fr07ekrBAmpyNP5+Bb2rj3Tm8Vgga3ifHSrUDe2S/O/guzh4PrzaBm0HsGFZzbynGmNfH1seQN5QHeNPbtAlOrYvz9z6oP/lrf6TrlRuH8ss5dKyLSbxDtXRl5PNx0L/Hezu1yGa2rZcZc7GD90W/Egdu32RWStY5ycwUBm2yO3818lvJuherhDjo8mqmNpmGHr+/2v5tYcA7ka9i6+Q/I1fNowqJrM3bihm0itOX6zSjDzNvUBJC/SwWR1JtmXqq1Agl1uAnrEYI2p68iqHu3qkP220oOuSbTPz+E973+cXQQeYTodjPs3v618FRDiWVa1B1Qti2BKafB5upnEmeOPl7MG0iMn6zz9DEqs4PNojfi9ShrTKNUYCwK+r+N7si79xziebjqJDtkLxdbP298zDwr53e3r59l6PXvebB7r3cNGPRW4ME9uzcWY9d/Id1UOPQy19uDhYTDMvvnkz9dehqZTJSSYPbyVr4wdL1hhrjj8cn84ubh/dexDs8Y3DwabN/RlqsMNY4uidP+bocdTvVLB7qFIs6PA5by4XfKSSXcT4Gm9YER4Ms4q5k3VbsIwzGa3KI4KGYwWmG1W+RL/OSMe6rKvWJgEd6u35b6IuccYLhj3khdipvNMtekRiKHBjVOXXIaPfYI/r+uDPDf+82Lk7U9Qa7Zb5fsj+5tVLG8yaqzemtLuqA+XIuuPcr6YaPjvv4/7qcnvLVA6FHJz9rzf+TlczRvdG3/pyDGtyU9rykDj3fd5ZhD78efLvqPy7FW1fVfxMOX3N6YuveFq/Dh4cwJB4nCy7E8ZJGz99WY5mgwOZQ6/fTG4Mj3Kyy0PMnMtmFqN8cGh80Zj9BYStSzGy3XfA5E4+Pyfv8jscTXme1djBoP/us2eFW43x5QxYvVnjbc4ahYymKx+Pm76FqOEBdPP02kASgi/2RbycRZttmbMWj8vf9bn17uD+rq0Bt3uuH639qIbpQMWEt00HSxmy/p48pA74r4fWsPBw2S+qo8ajcbjY6Pxk9/1Dso+vVO3CQQCgUAgEAgEAoFAIBAIBAKBQCAQCAQCgUAgEAgEAoFAIBAIBAKBIJ//AQnPSkBrVysyAAAAAElFTkSuQmCC" /></a>
+
+          <div class="site-info">
+            <h1 class="site-name"><a href="./">Devarsh Soni</a></h1>
+            <p class="site-description">Docker 3 Tier Architecture Tutorial</p>
+          </div>
+
+          <nav>
+            <a href="./">Blog</a>
+            <a href="./about/">About</a>
+          </nav>
+        </header>
+      </div>
+    </div>
+
+    <div id="main" role="main" class="container">
+      <article class="post">
+  <h1>Hello World</h1>
+
+  <div class="entry">
+
+<h2 id="title-docker-three-tier-architecture">title: Docker Three Tier Architecture</h2>
+
+<h1 id="three-tier-application-deployment-using-dockerfile">Three-Tier Application Deployment using Dockerfile</h1>
+
+<h2 id="prerequisites">Prerequisites</h2>
+
+<p>Before you begin, ensure that you have the following installed:</p>
+
+<ul>
+  <li><a href="https://www.docker.com/get-started">Docker</a></li>
+</ul>
+
+<h2 id="project-structure">Project Structure</h2>
+
+<ul>
+  <li><strong>backend</strong>: Node.js application serving as the backend.</li>
+  <li><strong>frontend</strong>: React.js application for the frontend.</li>
+  <li><strong>mysql</strong>: Dockerfile and configurations for the MySQL database.</li>
+</ul>
+
+<h2 id="dockerfiledatabase">Dockerfile(Database)</h2>
+<p><img src="./images/33.PNG" alt="Dockerfile Database" /></p>
+
+<h2 id="dockerfilebackend">Dockerfile(Backend)</h2>
+<p><img src="./images/34.PNG" alt="Dockerfile Backend" /></p>
+
+<h2 id="dockerfilefrontend">Dockerfile(Frontend)</h2>
+<p><img src="./images/35.PNG" alt="Dockerfile Frontend" /></p>
+
+<h2 id="deployment-steps">Deployment Steps</h2>
+<ol>
+  <li><strong>Create Network</strong>
+    <ul>
+      <li>Navigate to the <code class="language-plaintext highlighter-rouge">project</code> directory</li>
+      <li>
+        <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>docker network create my-network
+</code></pre></div></div>
+        <p><img src="./images/22.PNG" alt="Create Docker Network" /></p>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <p><strong>MySQL Database:</strong></p>
+
+    <ul>
+      <li>Navigate to the <code class="language-plaintext highlighter-rouge">mysql</code> directory.</li>
+      <li>Build the MySQL Docker image:
+        <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>docker build <span class="nt">-t</span> mysql-image <span class="nb">.</span>
+</code></pre></div></div>
+        <p><img src="./images/21.PNG" alt="Build MySQL Docker Image" /></p>
+      </li>
+      <li>Run the MySQL container:
+        <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>docker run <span class="nt">--name</span> mysql-container <span class="nt">--network</span><span class="o">=</span>three-tier-network <span class="nt">-p</span> 3306:3306 <span class="nt">-v</span> mysql-data:/var/lib/mysql <span class="nt">-d</span> mysql-image
+</code></pre></div></div>
+        <p><img src="./images/30.PNG" alt="Run MySQL Container" /></p>
+      </li>
+      <li>Access the MySQL container:
+        <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>docker <span class="nb">exec</span> <span class="nt">-it</span> mysql-container /bin/bash
+</code></pre></div></div>
+      </li>
+      <li>Inside the container, create tables for the database:
+        <p><img src="./images/24.PNG" alt="Access MySQL Container" /></p>
+        <div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">USE</span> <span class="n">school</span><span class="p">;</span>
+<span class="k">CREATE</span> <span class="k">TABLE</span> <span class="n">student</span> <span class="p">(</span><span class="n">id</span> <span class="nb">INT</span> <span class="n">AUTO_INCREMENT</span> <span class="k">PRIMARY</span> <span class="k">KEY</span><span class="p">,</span> <span class="n">name</span> <span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">40</span><span class="p">),</span> <span class="n">roll_number</span> <span class="nb">INT</span><span class="p">,</span> <span class="k">class</span> <span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">16</span><span class="p">));</span>
+<span class="k">CREATE</span> <span class="k">TABLE</span> <span class="n">teacher</span> <span class="p">(</span><span class="n">id</span> <span class="nb">INT</span> <span class="n">AUTO_INCREMENT</span> <span class="k">PRIMARY</span> <span class="k">KEY</span><span class="p">,</span> <span class="n">name</span> <span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">40</span><span class="p">),</span> <span class="n">subject</span> <span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">40</span><span class="p">),</span> <span class="k">class</span> <span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">16</span><span class="p">));</span>
+</code></pre></div></div>
+        <p><img src="./images/25.PNG" alt="Create Database Tables" /></p>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <p><strong>Backend Application:</strong></p>
+
+    <ul>
+      <li>Navigate to the <code class="language-plaintext highlighter-rouge">backend</code> directory.</li>
+      <li>Build the backend Docker image:
+        <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>docker build <span class="nt">-t</span> backend <span class="nb">.</span>
+</code></pre></div></div>
+        <p><img src="./images/26.PNG" alt="Build Backend Docker Image" /></p>
+      </li>
+      <li>Run the backend container:
+        <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>docker run <span class="nt">-d</span> <span class="nt">-p</span> 3500:3500 <span class="nt">--name</span> backend-container <span class="nt">--network</span><span class="o">=</span>three-tier-network backend
+</code></pre></div></div>
+        <p><img src="./images/27.PNG" alt="Run Backend Container" /></p>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <p><strong>Frontend Application:</strong></p>
+
+    <ul>
+      <li>Navigate to the <code class="language-plaintext highlighter-rouge">frontend</code> directory.</li>
+      <li>Build the frontend Docker image:
+        <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>docker build <span class="nt">-t</span> frontend <span class="nb">.</span>
+</code></pre></div></div>
+        <p><img src="./images/28.PNG" alt="Build Frontend Docker Image" /></p>
+      </li>
+      <li>Run the frontend container:
+        <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>docker run <span class="nt">-d</span> <span class="nt">--name</span> frontend-container <span class="nt">--network</span><span class="o">=</span>three-tier-network <span class="nt">-p</span> 80:80 frontend
+</code></pre></div></div>
+        <p><img src="./images/29.PNG" alt="Run Frontend Container" /></p>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <p><strong>Access the Application:</strong></p>
+
+    <p>Open your favorite browser and visit <a href="http://localhost:80">http://localhost:80</a>. Enjoy exploring the MERN stack application!
+<img src="./images/36.PNG" alt="Access Application" /></p>
+  </li>
+</ol>
+
+<h2 id="data-persistence">Data Persistence</h2>
+
+<p>Data persistence is ensured by using Docker volumes. If the MySQL container is deleted, data remains available and is automatically added to a new Docker container by providing the same Docker volume.</p>
+
+<p>Feel free to explore and modify the Dockerfiles to enhance your understanding of containerization and deployment! Happy coding! 🚀</p>
+
+  </div>
+
+  <div class="date">
+    Written on March  3, 2014
+  </div>
+
+</article>
+
+    </div>
+
+    <div class="wrapper-footer">
+      <div class="container">
+        <footer class="footer">
+          <a href="mailto:devarshsoni912@gmail.com" aria-label="Email"><i class="svg-icon email"></i></a>
+          <a href="https://github.com/devarsh790/Docker" aria-label="GitHub"><i class="svg-icon github"></i></a>
+        </footer>
+      </div>
+    </div>
+
+  </body>
+</html>
